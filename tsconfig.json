@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "types": ["node"],
+
+    /* Module Resolution */
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Path mapping for workspace packages */
+    "baseUrl": ".",
+    "paths": {
+      "@monorepo/shared": ["packages/shared/src"],
+      "@monorepo/shared/*": ["packages/shared/src/*"],
+      "@monorepo/frontend": ["apps/frontend/src"],
+      "@monorepo/frontend/*": ["apps/frontend/src/*"],
+      "@monorepo/backend": ["apps/backend/src"],
+      "@monorepo/backend/*": ["apps/backend/src/*"]
+    },
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./apps/frontend" },
+    { "path": "./apps/backend" }
+  ]
+}
