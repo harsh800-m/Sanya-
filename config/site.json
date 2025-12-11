@@ -1,0 +1,72 @@
+{
+  "site": {
+    "title": "Happy Birthday, Sanya",
+    "description": "A pookie birthday experience filled with sunflowers and silly moments",
+    "recipientName": "Sanya",
+    "url": "http://localhost:3000"
+  },
+  "hero": {
+    "headline": "Happy Birthday, Sanya",
+    "subheadline": "Sunflowers & tiny hugs — a little page made just for you.",
+    "polaroidImage": "/media/sanya-polaroid.jpg",
+    "showSunflower": true
+  },
+  "wishes": {
+    "cardMessage": "Sanya, you make even boring days sparkle. Here's a tiny surprise — more silly adventures ahead, promise!",
+    "hiddenLine": "P.S. You're my favorite human to procrastinate with 🌻",
+    "sunflowerReveal": true
+  },
+  "petals": {
+    "title": "Pick a Sunflower Petal",
+    "subtitle": "Each petal has a little something for you",
+    "messages": [
+      "You laugh like sunshine.",
+      "Best study-night partner.",
+      "Your playlist slaps.",
+      "You make everything warmer.",
+      "You always know when I need cake.",
+      "More sleepovers, please."
+    ]
+  },
+  "moments": {
+    "title": "Our Silly Moments",
+    "subtitle": "Little snapshots of us being ridiculous",
+    "enableStickers": true,
+    "layoutMode": "masonry"
+  },
+  "video": {
+    "title": "Sanya — Please open this on a laptop to watch the full video.",
+    "subtitle": "The video is crafted for a laptop screen — phones may crop or scale it.",
+    "mobileBannerText": "Best viewed on laptop — video may be cropped on phone.",
+    "videoPath": "/media/video.mp4",
+    "enableDownload": true
+  },
+  "share": {
+    "title": "Share the Love",
+    "description": "Help Sanya celebrate with this cute birthday page!",
+    "ogImage": "/media/og-image.jpg",
+    "enableSocialShare": true
+  },
+  "theme": {
+    "colors": {
+      "sunflowerYellow": "#FFF1C6",
+      "blushPink": "#FFDDE6",
+      "mintLeaf": "#CFF7E6",
+      "softCream": "#FFF9F0",
+      "charcoalText": "#2C2C2C"
+    },
+    "fonts": {
+      "primary": "Quicksand",
+      "accent": "Dancing Script"
+    },
+    "enableMotion": true,
+    "enableConfetti": true,
+    "enableFilmGrain": false
+  },
+  "features": {
+    "enableAdmin": true,
+    "enableMediaUpload": true,
+    "enableSurpriseButton": true,
+    "enableReducedMotionToggle": true
+  }
+}
