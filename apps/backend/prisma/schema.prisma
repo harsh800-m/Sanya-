@@ -1,0 +1,98 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  username  String   @unique
+  password  String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+model Wish {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String?
+  targetAmount Float
+  currentAmount Float @default(0)
+  category    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  endDate     DateTime?
+
+  petalMessages PetalMessage[]
+
+  @@map("wishes")
+}
+
+model GalleryImage {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String
+  imageAssetId String
+  order       Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  mediaAsset MediaAsset @relation(fields: [imageAssetId], references: [id])
+
+  @@map("gallery_images")
+}
+
+model PetalMessage {
+  id        String   @id @default(cuid())
+  message   String
+  amount    Float
+  senderName String
+  wishId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  wish Wish @relation(fields: [wishId], references: [id], onDelete: Cascade)
+
+  @@map("petal_messages")
+}
+
+model MediaAsset {
+  id            String   @id @default(cuid())
+  filename      String
+  mimeType      String
+  size          Int
+  storageType   String   @default("minio")
+  bucketName    String
+  objectKey     String
+  uploadedAt    DateTime @default(now())
+  expiresAt     DateTime?
+  isPublic      Boolean  @default(false)
+
+  galleryImage GalleryImage?
+
+  @@map("media_assets")
+}
+
+model ContentConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("content_config")
+}

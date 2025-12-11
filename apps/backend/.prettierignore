@@ -1,0 +1,7 @@
+*.md
+.nestjs_interceptors
+node_modules
+dist
+coverage
+.env
+.env.local
